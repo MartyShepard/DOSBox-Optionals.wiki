@@ -1,1 +1,1 @@
-Test
+[images\dosbox.png]
