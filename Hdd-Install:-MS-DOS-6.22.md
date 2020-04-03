@@ -32,6 +32,8 @@ Example DOSbox.conf Section:
 	SET DISK2=%DD_DIR%\MS-DOS 6.22 (2von3).IMA
 	SET DISK3=%DD_DIR%\MS-DOS 6.22 (3von3).IMA	
 
+	IMGMOUNT A "%DISK1%" "%DISK2%" "%DISK3%" -t floppy
+
 	SET HDIMG1=DosboxHDD.img
 
 	IMGMOUNT C "%HD_DIR%\%HDIMG1%" -t autohdd
