@@ -62,3 +62,147 @@ Here we change the boot command.
 This leaves the diskette images that can be changed with Ctrl + F4 and started from C:\ .Voila a plain MS-DOS 6.22 is installed.
 ***
 
+### Optional: Add a Hardrive D:
+Create another HD with imgmake.com. For example at the prompt. You write:
+
+`imgmake.com -t hd -size 100 -nofs HDExtended.img`
+
+This creates the 100mb virtual hard disk "HDExtended.img" in the DOSBox directory. Now the DOSBox configuration has to be adjusted.
+
+Example DOSbox.conf Section:
+
+
+	[autoexec]
+
+	SET HD_DIR=.\
+	SET DD_DIR=.\
+
+	SET DISK1=%DD_DIR%\MS-DOS 6.22 (1von3).IMA
+	SET DISK2=%DD_DIR%\MS-DOS 6.22 (2von3).IMA
+	SET DISK3=%DD_DIR%\MS-DOS 6.22 (3von3).IMA	
+
+	IMGMOUNT A "%DISK1%" "%DISK2%" "%DISK3%" -t floppy
+
+	SET HDIMG1=DosboxHDD.img
+	SET HDIMG2=HDExtended.img
+
+	IMGMOUNT C "%HD_DIR%\%HDIMG1%" -t autohdd
+	IMGMOUNT D "%HD_DIR%\%HDIMG2%" -t autohdd
+
+	BOOT "%DISK1%" "%DISK2%" "%DISK3%" -l c
+
+
+Start DOSBox now. At the prompt you write "fdisk". Change the hard drive with option [5] and then with option [2] to select the 2nd hard drive. 
+
+As soon as the hard disk has been selected it goes back to the main menu. Option [1] and then option [1] initialize the hard disk. Back to the main menu and exit fdisk.
+
+A restart is now required.
+
+After restarting with "Format D:" at the prompt will be Format the new hard disk. Congratulations. You have included another hard disk.
+
+### Optional: Add a CDROM:
+In order to set up a virtual CD-ROM drive, the following must be done. Change the DOSbox configuration. Turn on the first and second IDE channels.
+
+Example DOSbox.conf Section:
+
+        [ide, primary]
+        enable                 = true
+        ISA-PNP Enumerate IDE  = false
+        IDE IRQ                = 0
+        IDE Base               = 0
+        IDE Base (alt)         = 0
+        Int13FakeIO            = false
+        Int13Fakev86IO         = false
+        Enable PIO32           = false
+        Ignore PIO32           = false
+        CDROM Spinup Time      = 0
+        CDROM Spindown Timeout = 0
+        CDROM Insertion Delay  = 0
+
+        [ide, secondary]
+        enable                 = true
+        ISA-PNP Enumerate IDE  = false
+        IDE IRQ                = 0
+        IDE Base               = 0
+        IDE Base (alt)         = 0
+        Int13FakeIO            = false
+        Int13Fakev86IO         = false
+        Enable PIO32           = false
+        Ignore PIO32           = false
+        CDROM Spinup Time      = 0
+        CDROM Spindown Timeout = 0
+        CDROM Insertion Delay  = 0
+
+Next, the hard drive and CD Rom drive must be set in the Autoexec section. Furthermore, you should have copied a CD into the DOSBox directory. This is set with imgmount. Without a preset drive letter with imgmount, the CD-Rom driver would not recognize a CD in DOSbox
+
+Example DOSbox.conf Section:
+
+	[autoexec]
+
+	SET HD_DIR=.\
+	SET DD_DIR=.\
+	SET CD_DIR=.\
+
+	SET DISK1=%DD_DIR%\MS-DOS 6.22 (1von3).IMA
+	SET DISK2=%DD_DIR%\MS-DOS 6.22 (2von3).IMA
+	SET DISK3=%DD_DIR%\MS-DOS 6.22 (3von3).IMA	
+
+	IMGMOUNT A "%DISK1%" "%DISK2%" "%DISK3%" -t floppy
+
+	SET HDIMG1=DosboxHDD.img
+	SET HDIMG2=HDExtended.img
+	SET CDROM1=GAME1.CUE
+
+	IMGMOUNT C "%HD_DIR%\%HDIMG1%" -t autohdd ide 1
+	IMGMOUNT D "%HD_DIR%\%HDIMG2%" -t autohdd ide 1s
+
+	IMGMOUNT E "%CD_DIR%\%CDROM1%" -t cdrom ide 2
+
+	BOOT "%DISK1%" "%DISK2%" "%DISK3%" -l c
+
+Ok, next thing is going to be a bit tricky. MS-DOS 6.22 with its 3 floppy disks does not have a CD-ROM driver. At that time MS assumed that every CDROM drive had its own driver. So we won't find any on the diskettes.
+
+Possibility bring the MSCDex 1.25 installation disk.
+You can find it here: [MSCDEX 1.25](https://winworldpc.com/product/ms-cd-extensions-msc/125)
+
+The floppy disk is integrated into the Autoexec as follows.
+
+Example DOSbox.conf Section:
+
+	[autoexec]
+
+	SET HD_DIR=.\
+	SET DD_DIR=.\
+	SET CD_DIR=.\
+
+	SET DISK1=%DD_DIR%\MS-DOS 6.22 (1von3).IMA
+	SET DISK2=%DD_DIR%\MS-DOS 6.22 (2von3).IMA
+	SET DISK3=%DD_DIR%\MS-DOS 6.22 (3von3).IMA	
+	SET DISK4=%DD_DIR%\Disk01.IMG
+
+	IMGMOUNT A "%DISK1%" "%DISK2%" "%DISK3%" "%DISK4%" -t floppy
+
+	SET HDIMG1=DosboxHDD.img
+	SET HDIMG2=HDExtended.img
+	SET CDROM1=GAME1.CUE
+
+	IMGMOUNT C "%HD_DIR%\%HDIMG1%" -t autohdd ide 1
+	IMGMOUNT D "%HD_DIR%\%HDIMG2%" -t autohdd ide 1s
+
+	IMGMOUNT E "%CD_DIR%\%CDROM1%" -t cdrom ide 2
+
+	BOOT "%DISK1%" "%DISK2%" "%DISK3%" "%DISK4%" -l c
+
+After starting DOSBox we change the floppy disk to drive A:\. In the window title you can see which diskette is currently in drive A:\. With install it continues. Once everything is installed, we write "Edit config.sys". It should look like this.
+
+
+
+The Autoexec.bat:
+
+
+
+
+
+Now let's start DOSBox and wait? A CD-ROM drive. :)
+Tip: up to 20 CDROM images can be connected in series just like the floppy disks in the Autoexec section. These are then changed with CTRL+F3.
+
