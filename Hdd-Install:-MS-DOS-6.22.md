@@ -209,6 +209,6 @@ Tip: up to 20 CDROM images can be connected in series just like the floppy disks
 ### Optional: German Keyboard and "\\" (Backslash) dilemma
 Edit the Autoexec.bat (on the Virtual Drive not the section) and Remove or comment out: 
 
-'KEYB GR,,C:\DOS\KEYBOARD.SYS'
+	KEYB GR,,C:\DOS\KEYBOARD.SYS
 
 The backslash works as before.
