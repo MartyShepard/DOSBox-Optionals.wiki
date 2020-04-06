@@ -5,6 +5,7 @@
 **Important:**
 
 * This is done with the Fork Dosbox Optionals. This cannot be done with the original Dosbox (svn) or with other forks / builds, nor is it guaranteed.
+* You can use this installation procedure as for any MS-DOS installation.
 
 **What is needed**
 * MS-DOS 6.22
