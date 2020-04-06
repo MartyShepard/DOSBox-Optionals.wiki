@@ -92,7 +92,7 @@ Create another HD with imgmake.com. For example at the prompt. You write:
 
 This creates the 100mb virtual hard disk "HDExtended.img" in the DOSBox directory. Now the DOSBox configuration has to be adjusted.
 
-[[images/MSDOS622/boot_002.png]]
+[[images/MSDOS622/dosbox_002.png]]
 
 Example DOSbox.conf Section:
 
@@ -116,11 +116,10 @@ Example DOSbox.conf Section:
 
 	BOOT "%DISK1%" "%DISK2%" "%DISK3%" -l c
 
-[[images/MSDOS622/boot_002.png]]
+[[images/MSDOS622/boot_018.png]]
 
 Start DOSBox now. At the prompt you write "fdisk". Change the hard drive with option [5] and then with option [2] to select the 2nd hard drive. 
 
-[[images/MSDOS622/boot_018.png]]
 [[images/MSDOS622/boot_019.png]]
 [[images/MSDOS622/boot_020.png]]
 
