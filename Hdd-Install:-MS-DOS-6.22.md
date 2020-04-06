@@ -1,4 +1,4 @@
-[[images/dosbox.png]]
+[[images/MSDOS622/slp_000.png]]
 
 ## Let's start with a blank DOSbox 'Optionals'.
 
@@ -10,9 +10,14 @@
 * MS-DOS 6.22
 
 ***
+
+[[images/MSDOS622/dosbox_000.png]]
+
 First we start the program "imgmake.com". This is integrated in DOSbox Optionals and is located on z: \. This creates virtual images of hard disks and floppy disks. At the prompt you write:
 
 `imgmake.com -t hd -size 50 -nofs`
+
+[[images/MSDOS622/dosbox_001.png]]
 
 Now the image was created in the same directory where Dosbox is. Important: no master boot record is written with the -nofs (No Filesystem). This will be done later with the setup of MSDos 6.22 itself.
 
@@ -46,28 +51,48 @@ With the autohdd switch, DOSBox Optionals reads the hard drives geometry itself.
 Boot Command:
 With the boot command, all images must be mounted and start with the inserted floppy disk in drive A:.
 
+[[images/MSDOS622/boot_000.png]]
+
 ***
+
+[[images/MSDOS622/boot_002.png]]
+
 After the start, the setup of MS-Dos appears. The unallocated space is configured for the hard disk.
+
+[[images/MSDOS622/boot_005.png]]
 
 As soon as this is confirmed, the setup wants to restart. DOSBox will then really reset and restart. As soon as this is done you can see the setup and you can now set the country.
 
+[[images/MSDOS622/boot_008.png]]
+
 The installation is now carried out. The diskettes are changed via Ctrl + F4 or with the menu (System Menu Icon).
 
+[[images/MSDOS622/boot_010.png]]
+
 ***
+
+[[images/MSDOS622/boot_012.png]]
+
 After the installation the setup wants to start again. After the reset, we exit DOSBox Optionals and edit the Dosbox.conf.
 Here we change the boot command.
 
 	BOOT "%DISK1%" "%DISK2%" "%DISK3%" -l c
 
 This leaves the diskette images that can be changed with Ctrl + F4 and started from C:\ .Voila a plain MS-DOS 6.22 is installed.
+
+[[images/MSDOS622/boot_013.png]]
+
 ***
 
 ### Optional: Add a Hardrive D:
+
 Create another HD with imgmake.com. For example at the prompt. You write:
 
 `imgmake.com -t hd -size 100 -nofs HDExtended.img`
 
 This creates the 100mb virtual hard disk "HDExtended.img" in the DOSBox directory. Now the DOSBox configuration has to be adjusted.
+
+[[images/MSDOS622/boot_002.png]]
 
 Example DOSbox.conf Section:
 
@@ -91,12 +116,21 @@ Example DOSbox.conf Section:
 
 	BOOT "%DISK1%" "%DISK2%" "%DISK3%" -l c
 
+[[images/MSDOS622/boot_002.png]]
 
 Start DOSBox now. At the prompt you write "fdisk". Change the hard drive with option [5] and then with option [2] to select the 2nd hard drive. 
 
+[[images/MSDOS622/boot_018.png]]
+[[images/MSDOS622/boot_019.png]]
+[[images/MSDOS622/boot_020.png]]
+
 As soon as the hard disk has been selected it goes back to the main menu. Option [1] and then option [1] initialize the hard disk. Back to the main menu and exit fdisk.
 
+[[images/MSDOS622/boot_022.png]]
+
 A restart is now required.
+
+[[images/MSDOS622/boot_023.png]]
 
 After restarting with "Format D:" at the prompt will be Format the new hard disk. Congratulations. You have included another hard disk.
 
@@ -195,15 +229,20 @@ Example DOSbox.conf Section:
 
 After starting DOSBox we change the floppy disk to drive A:\. In the window title you can see which diskette is currently in drive A:\. With install it continues. Once everything is installed, we write "Edit config.sys". It should look like this.
 
+[[images/MSDOS622/boot_026.png]]
 
+[[images/MSDOS622/boot_028.png]]
+
+[[images/MSDOS622/boot_029.png]]
 
 The Autoexec.bat:
 
-
-
-
+[[images/MSDOS622/boot_030.png]]
 
 Now let's start DOSBox and wait? A CD-ROM drive. :)
+
+[[images/MSDOS622/boot_032.png]]
+
 Tip: up to 20 CDROM images can be connected in series just like the floppy disks in the Autoexec section. These are then changed with CTRL+F3.
 
 ### Optional: German Keyboard and "\\" (Backslash) dilemma
